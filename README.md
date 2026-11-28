@@ -12,7 +12,7 @@ The framework uses the known structure of collective dynamics to reduce a high-d
 
 The first-order model has the form
 
-\[
+$$
 \dot{x}_i
 =
 f(x_i)
@@ -22,25 +22,25 @@ f(x_i)
 \phi(r_{ij})(x_j-x_i),
 \qquad
 r_{ij}=\|x_j-x_i\|.
-\]
+$$
 
 Here,
 
-- \(\phi\) is the pairwise interaction kernel;
-- \(f\) is an environmental or intra-agent force;
-- \(N\) is the number of agents.
+- $\phi$ is the pairwise interaction kernel;
+- $f$ is an environmental or intra-agent force;
+- $N$ is the number of agents.
 
-The learning problem is to recover \(\phi\) and \(f\) from observed trajectories.
+The learning problem is to recover $\phi$ and $f$ from observed trajectories.
 
 ### Second-order systems
 
 For second-order dynamics,
 
-\[
+$$
 \dot{x}_i=v_i,
-\]
+$$
 
-\[
+$$
 \dot{v}_i
 =
 f(v_i)
@@ -52,13 +52,13 @@ f(v_i)
 \frac{1}{N}
 \sum_{j=1}^{N}
 \phi_A(r_{ij})(v_j-v_i).
-\]
+$$
 
 The terms represent
 
-- \(\phi_E\): energy-type attraction/repulsion interactions;
-- \(\phi_A\): velocity-alignment interactions;
-- \(f\): environmental, frictional, or self-propulsion effects.
+- $\phi_E$: energy-type attraction/repulsion interactions;
+- $\phi_A$: velocity-alignment interactions;
+- $f$: environmental, frictional, or self-propulsion effects.
 
 Candidate models may contain energy interactions, alignment interactions, environmental forces, or combinations of these mechanisms.
 
@@ -362,7 +362,7 @@ The manuscript develops variational learning methods for collective systems cont
 
 If you use this software in research, please cite the associated article. Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
 
-No software archive DOI is currently listed. If a DOI is assigned through a repository archive such as Zenodo, it can be added to `CITATION.cff` and this section without changing the package dependencies.
+A DOI for this software repository has not yet been assigned. If the repository is archived through a service such as Zenodo, the resulting software DOI can be added to `CITATION.cff` and this section. 
 
 ## License
 

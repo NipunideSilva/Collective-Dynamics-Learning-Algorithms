@@ -6,7 +6,38 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-class FigureRepository:
+class _ArtifactRepository:
+    """Keep save locations absolute and report paths relative to the project.
+
+    Find the project containing root_dir, or use its parent for a standalone
+    artifacts directory. Pass project_root explicitly for other layouts.
+    """
+
+    def __init__(
+        self,
+        root_dir: str | Path = "artifacts",
+        *,
+        project_root: str | Path | None = None,
+    ) -> None:
+        self.root_dir = Path(root_dir).resolve()
+        if project_root is None:
+            project_root = next(
+                (
+                    parent
+                    for parent in (self.root_dir, *self.root_dir.parents)
+                    if (parent / "pyproject.toml").is_file()
+                    and (parent / "src" / "ips_learning").is_dir()
+                ),
+                self.root_dir.parent,
+            )
+        self.project_root = Path(project_root).resolve()
+        self.root_dir.mkdir(parents=True, exist_ok=True)
+
+    def _relative_path(self, path: Path) -> Path:
+        return path.relative_to(self.project_root)
+
+
+class FigureRepository(_ArtifactRepository):
     """
     Consistent saving of figure artifacts.
 
@@ -17,10 +48,6 @@ class FigureRepository:
         With profile:
             artifacts/{system_name}/{profile_name}/figures/{stage_name}/{file_name}.png
     """
-
-    def __init__(self, root_dir: str | Path = "artifacts") -> None:
-        self.root_dir = Path(root_dir)
-        self.root_dir.mkdir(parents=True, exist_ok=True)
 
     def stage_dir(
         self,
@@ -75,7 +102,7 @@ class FigureRepository:
         if close:
             plt.close(fig)
 
-        return path
+        return self._relative_path(path)
 
     def save_gif(
         self,
@@ -101,10 +128,10 @@ class FigureRepository:
             fps=fps,
         )
 
-        return path
+        return self._relative_path(path)
 
 
-class TableRepository:
+class TableRepository(_ArtifactRepository):
     """
     Consistent saving of tabular artifacts.
 
@@ -115,10 +142,6 @@ class TableRepository:
         With profile:
             artifacts/{system_name}/{profile_name}/tables/{stage_name}/{file_name}.csv
     """
-
-    def __init__(self, root_dir: str | Path = "artifacts") -> None:
-        self.root_dir = Path(root_dir)
-        self.root_dir.mkdir(parents=True, exist_ok=True)
 
     def stage_dir(
         self,
@@ -154,7 +177,7 @@ class TableRepository:
 
         path = out_dir / f"{file_name}.csv"
         df.to_csv(path, index=index)
-        return path
+        return self._relative_path(path)
 
     def save_tex(
         self,
@@ -187,7 +210,7 @@ class TableRepository:
         )
 
         path.write_text(latex, encoding="utf-8")
-        return path
+        return self._relative_path(path)
 
     def save(
         self,
@@ -230,10 +253,11 @@ class TableRepository:
                 caption=caption,
                 label=label,
             )
+        # save_csv/save_tex already return paths relative to project_root.
+        return {key: str(path) for key, path in out.items()}
 
-        return out
 
-class StudyFigureRepository:
+class StudyFigureRepository(_ArtifactRepository):
     """
     Save figures that summarize results from more than one system.
 
@@ -243,10 +267,6 @@ class StudyFigureRepository:
 
     Use FigureRepository for artifacts belonging to one mathematical system.
     """
-
-    def __init__(self, root_dir: str | Path = "artifacts") -> None:
-        self.root_dir = Path(root_dir)
-        self.root_dir.mkdir(parents=True, exist_ok=True)
 
     def stage_dir(
         self,
@@ -299,7 +319,7 @@ class StudyFigureRepository:
         if close:
             plt.close(fig)
 
-        return path
+        return self._relative_path(path)
 
     def save_gif(
         self,
@@ -323,10 +343,10 @@ class StudyFigureRepository:
             fps=fps,
         )
 
-        return path
+        return self._relative_path(path)
 
 
-class StudyTableRepository:
+class StudyTableRepository(_ArtifactRepository):
     """
     Save tables that summarize results from more than one system.
 
@@ -336,10 +356,6 @@ class StudyTableRepository:
 
     Use TableRepository for artifacts belonging to one mathematical system.
     """
-
-    def __init__(self, root_dir: str | Path = "artifacts") -> None:
-        self.root_dir = Path(root_dir)
-        self.root_dir.mkdir(parents=True, exist_ok=True)
 
     def stage_dir(
         self,
@@ -373,7 +389,7 @@ class StudyTableRepository:
 
         path = out_dir / f"{file_name}.csv"
         df.to_csv(path, index=index)
-        return path
+        return self._relative_path(path)
 
     def save_tex(
         self,
@@ -404,7 +420,7 @@ class StudyTableRepository:
         )
 
         path.write_text(latex, encoding="utf-8")
-        return path
+        return self._relative_path(path)
 
     def save(
         self,
@@ -445,4 +461,4 @@ class StudyTableRepository:
                 label=label,
             )
 
-        return out
+        return {key: str(path) for key, path in out.items()}

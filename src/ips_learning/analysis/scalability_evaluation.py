@@ -67,7 +67,7 @@ class ScalabilityEvaluationRunner:
         trial_df.to_csv(metrics_path, index=False)
 
         print("Saved repeated-trial metrics:")
-        print(metrics_path)
+        print(metrics_path.relative_to(ARTIFACTS.parent))
 
 
         summary_builder = ScalabilityTrialSummaryBuilder()
@@ -99,9 +99,9 @@ class ScalabilityEvaluationRunner:
         failure_summary.to_csv(failure_summary_path, index=False)
 
         print("Saved:")
-        print(fit_summary_path)
-        print(traj_summary_path)
-        print(failure_summary_path)
+        print(fit_summary_path.relative_to(ARTIFACTS.parent))
+        print(traj_summary_path.relative_to(ARTIFACTS.parent))
+        print(failure_summary_path.relative_to(ARTIFACTS.parent))
 
         # save function value summaries .npz file
         function_summary = runner.summarize_function_values()
@@ -185,7 +185,7 @@ class ScalabilityEvaluationRunner:
             json.dump(config_metadata, f, indent=2, sort_keys=True)
 
         print("Saved config metadata:")
-        print(config_path)
+        print(config_path.relative_to(ARTIFACTS.parent))
         
         # Quick validation
 
@@ -245,7 +245,7 @@ class ScalabilityEvaluationRunner:
 
         if already_exists:
             print("Existing 4N transfer dataset found:")
-            print(test_4N_dir)
+            print(test_4N_dir.relative_to(ARTIFACTS.parent))
             return
         print("Generating 4N transfer dataset...")
 
@@ -275,7 +275,7 @@ class ScalabilityEvaluationRunner:
         )
 
         print("Saved 4N transfer dataset:")
-        print(test_4N_dir)
+        print(test_4N_dir.relative_to(ARTIFACTS.parent))
 
 
 

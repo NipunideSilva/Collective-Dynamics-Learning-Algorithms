@@ -76,7 +76,7 @@ class ModelSelectionRepeatedTrialEvaluationRunner:
         ]
 
         for path in expected_files:
-            print("FOUND" if Path(path).exists() else "MISSING", path)
+            print("FOUND" if Path(path).exists() else "MISSING", path.relative_to(artifact_root.parent))
 
         assert all(Path(path).exists() for path in expected_files)
 
@@ -84,6 +84,8 @@ class ModelSelectionRepeatedTrialEvaluationRunner:
             "trial_df": trial_df,
             "summaries": summaries,
             "metrics_path": metrics_path,
+
+            
             "summary_paths": summary_paths,
             "config_path": config_path,
             "output_dir": output_dir,
