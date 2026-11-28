@@ -340,9 +340,6 @@ The manuscript develops variational learning methods for collective systems cont
 
 ### Software DOI
 
-<<<<<<< HEAD
-A DOI for this software repository has not yet been assigned. If the repository is archived through a service such as Zenodo, the resulting software DOI can be added to `CITATION.cff` and this section. 
-=======
 Version `v0.1.0` is archived on Zenodo:
 
 [https://doi.org/10.5281/zenodo.24538490](https://doi.org/10.5281/zenodo.24538490)
@@ -360,7 +357,6 @@ Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff
 OpenAI's ChatGPT was used to assist with code review, repository cleanup,
 documentation, and software-release preparation. The authors retain
 responsibility for all scientific content and software.
->>>>>>> c6c6f3f7a6443c6482d8ba28d208f4b54fb8b9d1
 
 ## License
 
