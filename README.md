@@ -30,19 +30,7 @@ $$
 \dot{x}_i=v_i,
 $$
 
-$$
-\dot{v}_i
-=
-f(v_i)
-+
-\frac{1}{N}
-\sum_{j=1}^{N}
-\phi_E(r_{ij})(x_j-x_i)
-+
-\frac{1}{N}
-\sum_{j=1}^{N}
-\phi_A(r_{ij})(v_j-v_i).
-$$
+$$ \dot{v}_i=f(v_i)+\frac{1}{N}\sum_{j=1}^{N}\phi_E(r_{ij})(x_j-x_i)+\frac{1}{N}\sum_{j=1}^{N}\phi_A(r_{ij})(v_j-v_i).$$
 
 The terms represent
 
