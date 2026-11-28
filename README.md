@@ -202,7 +202,7 @@ basis_config = BasisConfig(
 basis_bundle = BasisBuilder(basis_config).build(features, None)
 
 solver = LinearSystemSolver(
-    method="ridge",
+    method="lstsq",
     ridge_lambda=1e-8,
     svd_tol=1e-12,
 )
@@ -356,13 +356,33 @@ This repository accompanies the research article:
 
 > Nipuni de Silva, Ming Zhong, and James M. Greene,
 > **“Simultaneous inference of environmental and interaction forces in collective dynamics.”**
-> arXiv:2608.25181, 2026.
+> [arXiv:2608.25181, 2026](https://doi.org/10.48550/arXiv.2608.25181).
 
 The manuscript develops variational learning methods for collective systems containing both interaction forces and environmental or intra-agent forces. The framework includes fully nonparametric and semi-parametric learning formulations, evaluation of mechanistic recovery and trajectory prediction, and a model-selection procedure for distinguishing candidate collective-dynamics mechanisms.
 
-If you use this software in research, please cite the associated article. Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
+### Software DOI
 
+<<<<<<< HEAD
 A DOI for this software repository has not yet been assigned. If the repository is archived through a service such as Zenodo, the resulting software DOI can be added to `CITATION.cff` and this section. 
+=======
+Version `v0.1.0` is archived on Zenodo:
+
+[https://doi.org/10.5281/zenodo.24538490](https://doi.org/10.5281/zenodo.24538490)
+
+For the software project across all versions, use the Zenodo concept DOI:
+
+[https://doi.org/10.5281/zenodo.24538489](https://doi.org/10.5281/zenodo.24538489)
+
+[![DOI](https://zenodo.org/badge/1469077747.svg)](https://doi.org/10.5281/zenodo.24538489)
+
+Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
+
+## Acknowledgments
+
+OpenAI's ChatGPT was used to assist with code review, repository cleanup,
+documentation, and software-release preparation. The authors retain
+responsibility for all scientific content and software.
+>>>>>>> c6c6f3f7a6443c6482d8ba28d208f4b54fb8b9d1
 
 ## License
 
