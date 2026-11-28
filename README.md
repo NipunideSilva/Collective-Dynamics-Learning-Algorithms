@@ -12,17 +12,7 @@ The framework uses the known structure of collective dynamics to reduce a high-d
 
 The first-order model has the form
 
-$$
-\dot{x}_i
-=
-f(x_i)
-+
-\frac{1}{N}
-\sum_{j=1}^{N}
-\phi(r_{ij})(x_j-x_i),
-\qquad
-r_{ij}=\|x_j-x_i\|.
-$$
+$$ \dot{x}_i = f(x_i) + \frac{1}{N} \sum_{j=1}^{N} \phi(r_{ij})(x_j-x_i), \qquad r_{ij}=\|x_j-x_i\|. $$
 
 Here,
 
