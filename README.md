@@ -348,10 +348,10 @@ For the software project across all versions, use the Zenodo concept DOI:
 
 [https://doi.org/10.5281/zenodo.24538489](https://doi.org/10.5281/zenodo.24538489)
 
-[![DOI](https://zenodo.org/badge/1469077747.svg)]
-(https://doi.org/10.5281/zenodo.24538489)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24538489.svg)](https://doi.org/10.5281/zenodo.24538489)
 
 Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
+
 
 ## Acknowledgments
 
